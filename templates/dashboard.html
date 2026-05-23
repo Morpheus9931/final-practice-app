@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Кабинет | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="dashboard-hero">
+    <div>
+        <p class="eyebrow">Личный кабинет</p>
+        <h1>Здравствуйте, {{ current_user.username }}.</h1>
+        <p class="lead">Здесь можно добавлять учебные заметки. Каждая запись хранится в базе данных и доступна только владельцу.</p>
+    </div>
+    <div class="pill">{{ notes|length }} заметок</div>
+</section>
+
+<section class="dashboard-grid">
+    <article class="form-card dashboard-form-card">
+        <h2>Новая заметка</h2>
+        <form method="post" class="auth-form">
+            <label>
+                <span>Заголовок</span>
+                <input type="text" name="title" placeholder="Например: Подготовка к защите" required>
+            </label>
+            <label>
+                <span>Текст заметки</span>
+                <textarea name="content" rows="7" placeholder="Опишите задачу, идею или конспект" required></textarea>
+            </label>
+            <button class="button-primary full-width" type="submit">Сохранить в базу</button>
+        </form>
+    </article>
+
+    <article class="notes-card">
+        <div class="notes-header">
+            <h2>Мои заметки</h2>
+            <span>SQLite</span>
+        </div>
+
+        {% if notes %}
+            <div class="notes-list">
+                {% for note in notes %}
+                    <article class="note-item">
+                        <div class="note-meta">
+                            <h3>{{ note.title }}</h3>
+                            <time>{{ note.created_at.strftime('%d.%m.%Y %H:%M') }}</time>
+                        </div>
+                        <p>{{ note.content }}</p>
+                        <form method="post" action="{{ url_for('delete_note', note_id=note.id) }}">
+                            <button class="button-secondary danger-button" type="submit">Удалить</button>
+                        </form>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-notes">
+                <h3>Пока нет заметок</h3>
+                <p>Добавьте первую запись, чтобы показать работу приложения с базой данных.</p>
+            </div>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}

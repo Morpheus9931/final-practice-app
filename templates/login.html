@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Вход | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="form-layout">
+    <article class="form-card">
+        <p class="eyebrow">Доступ в кабинет</p>
+        <h1>Вход</h1>
+        <form method="post" class="auth-form">
+            <label>
+                <span>Логин или email</span>
+                <input type="text" name="identifier" placeholder="Введите логин или email" required>
+            </label>
+            <label>
+                <span>Пароль</span>
+                <input type="password" name="password" placeholder="Введите пароль" required>
+            </label>
+            <button class="button-primary full-width" type="submit">Войти</button>
+        </form>
+    </article>
+
+    <article class="side-card">
+        <h2>Авторизация</h2>
+        <p>Вход возможен по имени пользователя или email. Доступ в кабинет без авторизации закрыт.</p>
+        <p>Если аккаунта еще нет, зарегистрируйтесь через отдельную страницу.</p>
+    </article>
+</section>
+{% endblock %}

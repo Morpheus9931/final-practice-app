@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Главная | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <div class="hero-copy">
+        <p class="eyebrow">Итоговая работа</p>
+        <h1>StudyHub для хранения учебных заметок и доступа по аккаунту</h1>
+        <p class="lead">Приложение показывает, как в одном проекте связать Flask, шаблоны, базу данных SQLite и полноценную аутентификацию пользователей.</p>
+        <div class="hero-actions">
+            {% if current_user %}
+                <a class="button-primary" href="{{ url_for('dashboard') }}">Открыть кабинет</a>
+            {% else %}
+                <a class="button-primary" href="{{ url_for('register') }}">Создать аккаунт</a>
+                <a class="button-secondary" href="{{ url_for('login') }}">У меня уже есть вход</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <aside class="stats-panel">
+        <article>
+            <span class="stats-label">Пользователи</span>
+            <strong>{{ stats.users }}</strong>
+        </article>
+        <article>
+            <span class="stats-label">Заметки в базе</span>
+            <strong>{{ stats.notes }}</strong>
+        </article>
+        <article>
+            <span class="stats-label">База данных</span>
+            <strong>SQLite</strong>
+        </article>
+    </aside>
+</section>
+
+<section class="card-grid">
+    {% for item in highlights %}
+        <article class="info-card">
+            <h2>{{ item.title }}</h2>
+            <p>{{ item.text }}</p>
+        </article>
+    {% endfor %}
+</section>
+
+<section class="wide-card">
+    <div>
+        <p class="eyebrow">Что умеет приложение</p>
+        <h2>Пользователь регистрируется, входит в аккаунт и сохраняет свои заметки</h2>
+    </div>
+    <ul class="feature-list">
+        <li>Регистрация с проверкой уникальности логина и email</li>
+        <li>Хеширование пароля перед записью в базу</li>
+        <li>Авторизованный доступ в личный кабинет</li>
+        <li>Создание и удаление заметок из базы данных</li>
+        <li>Серверная генерация страниц через шаблоны Jinja2</li>
+    </ul>
+</section>
+{% endblock %}

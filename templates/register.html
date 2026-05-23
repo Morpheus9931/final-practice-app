@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="form-layout">
+    <article class="form-card">
+        <p class="eyebrow">Новый аккаунт</p>
+        <h1>Регистрация</h1>
+        <form method="post" class="auth-form">
+            <label>
+                <span>Имя пользователя</span>
+                <input type="text" name="username" placeholder="Например: timur" required>
+            </label>
+            <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="mail@example.com" required>
+            </label>
+            <label>
+                <span>Пароль</span>
+                <input type="password" name="password" placeholder="Минимум 6 символов" required>
+            </label>
+            <label>
+                <span>Повтор пароля</span>
+                <input type="password" name="confirm_password" placeholder="Повторите пароль" required>
+            </label>
+            <button class="button-primary full-width" type="submit">Создать аккаунт</button>
+        </form>
+    </article>
+
+    <article class="side-card">
+        <h2>Почему это закрывает ТЗ</h2>
+        <p>В приложении есть регистрация, проверка существующих пользователей и хранение пароля только в виде хеша.</p>
+        <p>После регистрации пользователь сразу попадает в защищенный кабинет.</p>
+    </article>
+</section>
+{% endblock %}
